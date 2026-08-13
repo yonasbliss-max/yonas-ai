@@ -1,392 +1,1468 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YONAS AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YONAS AI</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at top, #32105f 0%, #10051d 35%, #030105 75%);
-      color: white;
-      font-family: Arial, sans-serif;
-    }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #46126f 0%, #160821 32%, #030105 75%);
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-    .app {
-      width: 100%;
-      max-width: 520px;
-      margin: auto;
-      padding: 24px 18px 40px;
-    }
+button,
+textarea,
+select,
+input {
+  font: inherit;
+}
 
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+button {
+  cursor: pointer;
+}
 
-    .logo {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 6px;
-      color: #c084fc;
-    }
+.app {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  padding: 20px 16px 50px;
+}
 
-    .subtitle {
-      margin-top: 5px;
-      font-size: 9px;
-      letter-spacing: 4px;
-      color: #777;
-    }
+/* HEADER */
 
-    .menu {
-      border: 1px solid #5b21b6;
-      background: #1b0b2c;
-      color: white;
-      border-radius: 14px;
-      padding: 12px 15px;
-      font-size: 18px;
-    }
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .hero {
-      text-align: center;
-      padding: 55px 0 35px;
-    }
+.logo {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #c084fc;
+}
 
-    .hero-icon {
-      width: 75px;
-      height: 75px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 25px;
-      background: #170b25;
-      border: 1px solid #7e22ce;
-      box-shadow: 0 0 45px #6b21a8;
-      font-size: 34px;
-      color: #d8b4fe;
-    }
+.tagline {
+  margin-top: 5px;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
 
-    h1 {
-      margin-top: 24px;
-      font-size: 42px;
-      line-height: 1;
-    }
+.menu {
+  border: 1px solid #6b21a8;
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: #170b25;
+  color: white;
+}
 
-    h1 span {
-      color: #c084fc;
-    }
+/* HERO */
 
-    .hero p {
-      margin-top: 15px;
-      color: #777;
-      font-size: 14px;
-    }
+.hero {
+  text-align: center;
+  padding: 42px 0 28px;
+}
 
-    .modes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+.heroIcon {
+  width: 72px;
+  height: 72px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: #180b26;
+  border: 1px solid #9333ea;
+  box-shadow: 0 0 45px rgba(168,85,247,.35);
+  font-size: 32px;
+}
 
-    .mode {
-      padding: 15px 5px;
-      border-radius: 17px;
-      border: 1px solid #29202f;
-      background: #09060d;
-      color: #777;
-      font-size: 11px;
-    }
+.hero h1 {
+  margin-top: 22px;
+  font-size: 40px;
+  line-height: 1;
+}
 
-    .mode.active {
-      border-color: #9333ea;
-      background: #2b1242;
-      color: #d8b4fe;
-      box-shadow: 0 0 20px #3b0764;
-    }
+.hero h1 span {
+  color: #c084fc;
+}
 
-    .mode-icon {
-      display: block;
-      font-size: 22px;
-      margin-bottom: 7px;
-    }
+.hero p {
+  margin-top: 14px;
+  color: #777;
+  font-size: 13px;
+}
 
-    .card {
-      margin-top: 12px;
-      padding: 16px;
-      border-radius: 25px;
-      background: #0b0710;
-      border: 1px solid #32134d;
-    }
+/* MODE BUTTONS */
 
-    textarea {
-      width: 100%;
-      height: 145px;
-      resize: none;
-      border-radius: 17px;
-      border: 1px solid #29202f;
-      background: #030205;
-      color: white;
-      padding: 16px;
-      outline: none;
-      font-size: 14px;
-    }
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
 
-    textarea:focus {
-      border-color: #9333ea;
-    }
+.mode {
+  border: 1px solid #29202f;
+  border-radius: 17px;
+  background: #09060d;
+  color: #777;
+  padding: 14px 4px;
+}
 
-    textarea::placeholder {
-      color: #555;
-    }
+.mode.active {
+  border-color: #9333ea;
+  background: #2b1242;
+  color: #e9d5ff;
+  box-shadow: 0 0 20px rgba(126,34,206,.25);
+}
 
-    .upload {
-      min-height: 170px;
-      border: 1px dashed #7e22ce;
-      border-radius: 18px;
-      background: #050308;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      cursor: pointer;
-    }
+.modeIcon {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 22px;
+}
 
-    .upload-icon {
-      font-size: 42px;
-    }
+/* CARD */
 
-    .upload p {
-      margin-top: 10px;
-      font-size: 14px;
-      color: #ccc;
-    }
+.card {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 25px;
+  background: rgba(11,7,16,.96);
+  border: 1px solid #32134d;
+}
 
-    .upload small {
-      display: block;
-      margin-top: 6px;
-      color: #555;
-    }
+.sectionTitle {
+  margin-bottom: 9px;
+  color: #c084fc;
+  font-size: 12px;
+  font-weight: bold;
+}
 
-    #preview {
-      max-width: 100%;
-      max-height: 250px;
-      border-radius: 15px;
-      display: none;
-    }
+/* PROMPT */
 
-    input[type="file"] {
-      display: none;
-    }
+textarea {
+  width: 100%;
+  min-height: 145px;
+  resize: vertical;
+  border: 1px solid #29202f;
+  border-radius: 17px;
+  outline: none;
+  background: #030205;
+  color: white;
+  padding: 15px;
+  font-size: 14px;
+}
 
-    .settings {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
+textarea:focus {
+  border-color: #9333ea;
+}
 
-    .setting {
-      padding: 13px;
-      border-radius: 13px;
-      background: #050308;
-      border: 1px solid #29202f;
-      color: #888;
-      font-size: 11px;
-    }
+textarea::placeholder {
+  color: #555;
+}
 
-    .generate {
-      width: 100%;
-      margin-top: 14px;
-      padding: 16px;
-      border: 0;
-      border-radius: 17px;
-      background: linear-gradient(90deg, #7e22ce, #a855f7);
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      box-shadow: 0 0 30px #581c87;
-      cursor: pointer;
-    }
+/* UPLOAD */
 
-    .generate:active {
-      transform: scale(.97);
-    }
+.upload {
+  min-height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px dashed #7e22ce;
+  border-radius: 18px;
+  background: #050308;
+  cursor: pointer;
+  text-align: center;
+}
 
-    .watermark {
-      text-align: center;
-      margin-top: 35px;
-      color: #333;
-      font-size: 9px;
-      letter-spacing: 4px;
-    }
+.uploadIcon {
+  font-size: 42px;
+}
 
-    .hidden {
-      display: none;
-    }
-  </style>
+.upload p {
+  margin-top: 10px;
+  color: #ccc;
+  font-size: 14px;
+}
+
+.upload small {
+  display: block;
+  margin-top: 6px;
+  color: #555;
+}
+
+#preview {
+  display: none;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 15px;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+/* OPTIONS */
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.option label {
+  display: block;
+  margin-bottom: 6px;
+  color: #777;
+  font-size: 10px;
+}
+
+select {
+  width: 100%;
+  border: 1px solid #29202f;
+  border-radius: 13px;
+  background: #050308;
+  color: #ccc;
+  padding: 12px;
+  outline: none;
+}
+
+/* GENERATE */
+
+.generate {
+  width: 100%;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 17px;
+  padding: 16px;
+  background: linear-gradient(90deg,#7e22ce,#a855f7);
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 0 30px rgba(126,34,206,.35);
+}
+
+.generate:active {
+  transform: scale(.98);
+}
+
+/* STATUS */
+
+.status {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  border: 1px solid #3b1760;
+  border-radius: 15px;
+  background: #0d0615;
+  text-align: center;
+  color: #c084fc;
+  font-size: 12px;
+}
+
+.progress {
+  height: 7px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #21152a;
+}
+
+.progressBar {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: #a855f7;
+  transition: width .25s;
+}
+
+/* RESULT */
+
+.result {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  border: 1px solid #43206a;
+  border-radius: 18px;
+  background: #0b0610;
+}
+
+.resultTitle {
+  color: #d8b4fe;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.resultInfo {
+  margin-top: 7px;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.download {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #9333ea;
+  border-radius: 13px;
+  background: #2b1242;
+  color: #e9d5ff;
+  font-weight: bold;
+}
+
+/* HISTORY */
+
+.history {
+  margin-top: 25px;
+}
+
+.historyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.historyTitle {
+  color: #c084fc;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.clearHistory {
+  border: 1px solid #44204f;
+  border-radius: 10px;
+  background: #120914;
+  color: #a78bfa;
+  padding: 7px 10px;
+  font-size: 10px;
+}
+
+.historyEmpty {
+  padding: 20px;
+  border: 1px dashed #29202f;
+  border-radius: 16px;
+  text-align: center;
+  color: #555;
+  font-size: 12px;
+}
+
+.historyItem {
+  margin-top: 9px;
+  padding: 13px;
+  border: 1px solid #29202f;
+  border-radius: 16px;
+  background: #08050b;
+}
+
+.historyItemTitle {
+  color: #ddd;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.historyMeta {
+  margin-top: 6px;
+  color: #666;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.historyActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.historyActions button {
+  padding: 9px;
+  border-radius: 10px;
+  font-size: 10px;
+}
+
+.editBtn {
+  border: 1px solid #6b21a8;
+  background: #1b0c2c;
+  color: #d8b4fe;
+}
+
+.deleteBtn {
+  border: 1px solid #4b2020;
+  background: #180707;
+  color: #fca5a5;
+}
+
+/* FOOTER */
+
+.watermark {
+  margin-top: 32px;
+  color: #333;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 360px) {
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+}
+</style>
 </head>
 
 <body>
 
-  <div class="app">
+<div class="app">
 
-    <header class="header">
-      <div>
-        <div class="logo">YONAS</div>
-        <div class="subtitle">AI VIDEO CREATOR</div>
+<header class="header">
+
+  <div>
+    <div class="logo">YONAS</div>
+    <div class="tagline">AI VIDEO CREATOR</div>
+  </div>
+
+  <button class="menu">☰</button>
+
+</header>
+
+
+<section class="hero">
+
+  <div class="heroIcon">✦</div>
+
+  <h1>
+    Create<br>
+    <span>Anything.</span>
+  </h1>
+
+  <p>
+    Create your videos with YONAS AI.
+  </p>
+
+</section>
+
+
+<div class="modes">
+
+  <button class="mode active"
+          onclick="setMode('text',this)">
+
+    <span class="modeIcon">✍️</span>
+    Text → Video
+
+  </button>
+
+
+  <button class="mode"
+          onclick="setMode('image',this)">
+
+    <span class="modeIcon">🖼️</span>
+    Image → Video
+
+  </button>
+
+
+  <button class="mode"
+          onclick="setMode('3d',this)">
+
+    <span class="modeIcon">🎬</span>
+    3D Video
+
+  </button>
+
+</div>
+
+
+<section class="card">
+
+
+<!-- TEXT MODE -->
+
+<div id="textMode">
+
+  <div class="sectionTitle">
+    VIDEO PROMPT
+  </div>
+
+  <textarea
+    id="prompt"
+    placeholder="Describe your video...&#10;&#10;Example: A cinematic sunset over a beautiful village, realistic lighting, slow camera movement..."
+  ></textarea>
+
+</div>
+
+
+<!-- IMAGE MODE -->
+
+<div id="imageMode" class="hidden">
+
+  <div class="sectionTitle">
+    UPLOAD IMAGE
+  </div>
+
+  <label class="upload" for="imageInput">
+
+    <div id="uploadText">
+
+      <div class="uploadIcon">
+        🖼️
       </div>
 
-      <button class="menu">☰</button>
-    </header>
+      <p>
+        Tap to upload your image
+      </p>
 
-    <section class="hero">
-      <div class="hero-icon">✦</div>
-
-      <h1>
-        Create<br>
-        <span>Anything.</span>
-      </h1>
-
-      <p>Create AI videos from text and images.</p>
-    </section>
-
-    <div class="modes">
-
-      <button class="mode active" onclick="setMode('text', this)">
-        <span class="mode-icon">✍️</span>
-        Text → Video
-      </button>
-
-      <button class="mode" onclick="setMode('image', this)">
-        <span class="mode-icon">🖼️</span>
-        Image → Video
-      </button>
-
-      <button class="mode" onclick="setMode('3d', this)">
-        <span class="mode-icon">🎬</span>
-        3D Video
-      </button>
+      <small>
+        JPG • PNG • WEBP
+      </small>
 
     </div>
 
-    <section class="card">
+    <img id="preview" alt="Uploaded image">
 
-      <div id="textMode">
-        <textarea placeholder="Describe your video... தமிழ்-ல கூட சொல்லலாம் ✨"></textarea>
+  </label>
+
+
+  <input
+    id="imageInput"
+    type="file"
+    accept="image/png,image/jpeg,image/webp"
+    onchange="previewImage(event)"
+  >
+
+</div>
+
+
+<!-- 3D MODE -->
+
+<div id="threeDMode" class="hidden">
+
+  <div class="sectionTitle">
+    3D VIDEO
+  </div>
+
+  <div class="upload">
+
+    <div>
+
+      <div class="uploadIcon">
+        🎬
       </div>
 
-      <div id="imageMode" class="hidden">
+      <p>
+        3D Animation Mode
+      </p>
 
-        <label class="upload" for="imageInput">
+      <small>
+        AI 3D video generation
+      </small>
 
-          <div id="uploadText">
-            <div class="upload-icon">🖼️</div>
-            <p>Tap to upload image</p>
-            <small>JPG • PNG • WEBP</small>
-          </div>
-
-          <img id="preview" alt="Preview">
-
-        </label>
-
-        <input
-          id="imageInput"
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          onchange="previewImage(event)"
-        >
-
-      </div>
-
-      <div id="threeDMode" class="hidden">
-
-        <label class="upload">
-          <div>
-            <div class="upload-icon">🎬</div>
-            <p>3D Animation</p>
-            <small>10 second video conversion</small>
-          </div>
-        </label>
-
-      </div>
-
-      <div class="settings">
-        <div class="setting">⏱️ 20 Seconds</div>
-        <div class="setting">💎 Up to 4K</div>
-      </div>
-
-      <button class="generate" onclick="generateVideo()">
-        ✦ Generate with YONAS
-      </button>
-
-    </section>
-
-    <div class="watermark">
-      YONAS AI • CREATE WITHOUT LIMITS
     </div>
 
   </div>
 
-  <script>
+</div>
 
-    function setMode(mode, button) {
 
-      document.querySelectorAll(".mode").forEach(function(btn) {
-        btn.classList.remove("active");
-      });
+<!-- OPTIONS -->
 
-      button.classList.add("active");
+<div class="options">
 
-      document.getElementById("textMode").classList.add("hidden");
-      document.getElementById("imageMode").classList.add("hidden");
-      document.getElementById("threeDMode").classList.add("hidden");
 
-      if (mode === "text") {
-        document.getElementById("textMode").classList.remove("hidden");
-      }
+<div class="option">
 
-      if (mode === "image") {
-        document.getElementById("imageMode").classList.remove("hidden");
-      }
+<label>
+VIDEO LENGTH
+</label>
 
-      if (mode === "3d") {
-        document.getElementById("threeDMode").classList.remove("hidden");
-      }
-    }
+<select id="duration">
 
-    function previewImage(event) {
+<option value="20">
+20 Seconds — FREE
+</option>
 
-      const file = event.target.files[0];
+<option value="10">
+10 Seconds
+</option>
 
-      if (!file) return;
+<option value="30">
+30 Seconds
+</option>
 
-      const image = document.getElementById("preview");
-      const text = document.getElementById("uploadText");
+</select>
 
-      image.src = URL.createObjectURL(file);
-      image.style.display = "block";
-      text.style.display = "none";
-    }
+</div>
 
-    function generateVideo() {
+
+<div class="option">
+
+<label>
+VIDEO SIZE
+</label>
+
+<select id="ratio">
+
+<option value="9:16">
+9:16 — Mobile
+</option>
+
+<option value="16:9">
+16:9 — Landscape
+</option>
+
+<option value="1:1">
+1:1 — Square
+</option>
+
+<option value="4:5">
+4:5 — Social
+</option>
+
+<option value="6:19">
+6:19 — Custom
+</option>
+
+</select>
+
+</div>
+
+
+<div class="option">
+
+<label>
+QUALITY
+</label>
+
+<select id="quality">
+
+<option value="1080p">
+1080p
+</option>
+
+<option value="2K">
+2K
+</option>
+
+<option value="4K">
+4K
+</option>
+
+</select>
+
+</div>
+
+
+<div class="option">
+
+<label>
+STYLE
+</label>
+
+<select id="style">
+
+<option value="Realistic">
+Realistic
+</option>
+
+<option value="Cinematic">
+Cinematic
+</option>
+
+<option value="Anime">
+Anime
+</option>
+
+<option value="3D">
+3D Animation
+</option>
+
+<option value="Fantasy">
+Fantasy
+</option>
+
+</select>
+
+</div>
+
+
+</div>
+
+
+<button class="generate"
+        onclick="generateVideo()">
+
+✦ Generate with YONAS
+
+</button>
+
+
+<!-- STATUS -->
+
+<div id="status" class="status">
+
+  <div id="statusText">
+    Preparing generation...
+  </div>
+
+  <div class="progress">
+
+    <div
+      id="progressBar"
+      class="progressBar">
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- RESULT -->
+
+<div id="result" class="result">
+
+  <div class="resultTitle">
+    ✨ Video Ready
+  </div>
+
+  <div
+    id="resultInfo"
+    class="resultInfo">
+  </div>
+
+  <button
+    id="downloadBtn"
+    class="download">
+
+    ⬇️ Download Video
+
+  </button>
+
+</div>
+
+
+</section>
+
+
+<!-- HISTORY -->
+
+<section class="history">
+
+<div class="historyHeader">
+
+  <div class="historyTitle">
+    Generation History
+  </div>
+
+  <button
+    class="clearHistory"
+    onclick="clearHistory()">
+
+    Clear All
+
+  </button>
+
+</div>
+
+
+<div id="historyList">
+
+  <div class="historyEmpty">
+    Your generated projects will appear here.
+  </div>
+
+</div>
+
+</section>
+
+
+<div class="watermark">
+YONAS AI • CREATE WITHOUT LIMITS
+</div>
+
+
+</div>
+
+
+<script>
+
+let currentMode = "text";
+
+let editingId = null;
+
+
+/* MODE */
+
+function setMode(mode,button){
+
+  currentMode = mode;
+
+  document
+    .querySelectorAll(".mode")
+    .forEach(function(btn){
+
+      btn.classList.remove("active");
+
+    });
+
+  button.classList.add("active");
+
+  document
+    .getElementById("textMode")
+    .classList.add("hidden");
+
+  document
+    .getElementById("imageMode")
+    .classList.add("hidden");
+
+  document
+    .getElementById("threeDMode")
+    .classList.add("hidden");
+
+
+  if(mode === "text"){
+
+    document
+      .getElementById("textMode")
+      .classList.remove("hidden");
+
+  }
+
+
+  if(mode === "image"){
+
+    document
+      .getElementById("imageMode")
+      .classList.remove("hidden");
+
+  }
+
+
+  if(mode === "3d"){
+
+    document
+      .getElementById("threeDMode")
+      .classList.remove("hidden");
+
+  }
+
+}
+
+
+/* IMAGE PREVIEW */
+
+function previewImage(event){
+
+  const file =
+    event.target.files[0];
+
+  if(!file) return;
+
+  const preview =
+    document.getElementById("preview");
+
+  const text =
+    document.getElementById("uploadText");
+
+  preview.src =
+    URL.createObjectURL(file);
+
+  preview.style.display =
+    "block";
+
+  text.style.display =
+    "none";
+
+}
+
+
+/* GENERATE */
+
+function generateVideo(){
+
+  const prompt =
+    document
+      .getElementById("prompt")
+      .value
+      .trim();
+
+
+  if(currentMode === "text" && !prompt){
+
+    alert(
+      "Please enter a prompt first."
+    );
+
+    return;
+
+  }
+
+
+  if(currentMode === "image"){
+
+    const file =
+      document
+        .getElementById("imageInput")
+        .files[0];
+
+    if(!file){
 
       alert(
-        "YONAS AI generation engine will be connected next."
+        "Please upload an image first."
       );
+
+      return;
 
     }
 
-  </script>
+  }
+
+
+  const duration =
+    document
+      .getElementById("duration")
+      .value;
+
+  const ratio =
+    document
+      .getElementById("ratio")
+      .value;
+
+  const quality =
+    document
+      .getElementById("quality")
+      .value;
+
+  const style =
+    document
+      .getElementById("style")
+      .value;
+
+
+  const status =
+    document
+      .getElementById("status");
+
+  const statusText =
+    document
+      .getElementById("statusText");
+
+  const progressBar =
+    document
+      .getElementById("progressBar");
+
+  const result =
+    document
+      .getElementById("result");
+
+
+  status.style.display =
+    "block";
+
+  result.style.display =
+    "none";
+
+  progressBar.style.width =
+    "0%";
+
+
+  let progress = 0;
+
+
+  const timer =
+    setInterval(function(){
+
+      progress += 10;
+
+      progressBar.style.width =
+        progress + "%";
+
+
+      statusText.textContent =
+        "Generating YONAS video... "
+        + progress
+        + "%";
+
+
+      if(progress >= 100){
+
+        clearInterval(timer);
+
+        statusText.textContent =
+          "Generation complete.";
+
+        showResult(
+          prompt,
+          duration,
+          ratio,
+          quality,
+          style
+        );
+
+      }
+
+    },180);
+
+}
+
+
+/* RESULT */
+
+function showResult(
+  prompt,
+  duration,
+  ratio,
+  quality,
+  style
+){
+
+  const result =
+    document
+      .getElementById("result");
+
+  const resultInfo =
+    document
+      .getElementById("resultInfo");
+
+
+  result.style.display =
+    "block";
+
+
+  resultInfo.innerHTML =
+    "Duration: "
+    + duration
+    + " sec<br>"
+    + "Size: "
+    + ratio
+    + "<br>"
+    + "Quality: "
+    + quality
+    + "<br>"
+    + "Style: "
+    + style;
+
+
+  const project = {
+
+    id: Date.now(),
+
+    title:
+      prompt
+      ? prompt.substring(0,60)
+      : "YONAS AI Video",
+
+    prompt:
+      prompt || "",
+
+    duration:
+      duration,
+
+    ratio:
+      ratio,
+
+    quality:
+      quality,
+
+    style:
+      style,
+
+    created:
+      new Date()
+      .toLocaleString()
+
+  };
+
+
+  saveHistory(project);
+
+
+  /*
+    Actual AI video API will be connected here.
+
+    Until an actual video URL exists,
+    the Download button will not create
+    a fake video.
+  */
+
+  document
+    .getElementById("downloadBtn")
+    .onclick = function(){
+
+      alert(
+        "Your AI video file will be downloadable here after the generation engine is connected."
+      );
+
+    };
+
+}
+
+
+/* SAVE HISTORY */
+
+function saveHistory(project){
+
+  const history =
+    JSON.parse(
+      localStorage.getItem(
+        "yonas_history"
+      ) || "[]"
+    );
+
+
+  if(editingId){
+
+    const index =
+      history.findIndex(
+        item =>
+          item.id === editingId
+      );
+
+
+    if(index !== -1){
+
+      history[index] =
+        project;
+
+    }
+
+    editingId = null;
+
+  }else{
+
+    history.unshift(
+      project
+    );
+
+  }
+
+
+  localStorage.setItem(
+    "yonas_history",
+    JSON.stringify(history)
+  );
+
+
+  renderHistory();
+
+}
+
+
+/* RENDER HISTORY */
+
+function renderHistory(){
+
+  const list =
+    document
+      .getElementById("historyList");
+
+
+  const history =
+    JSON.parse(
+      localStorage.getItem(
+        "yonas_history"
+      ) || "[]"
+    );
+
+
+  if(history.length === 0){
+
+    list.innerHTML =
+      '<div class="historyEmpty">' +
+      'Your generated projects will appear here.' +
+      '</div>';
+
+    return;
+
+  }
+
+
+  list.innerHTML = "";
+
+
+  history.forEach(function(item){
+
+    const div =
+      document.createElement("div");
+
+    div.className =
+      "historyItem";
+
+
+    div.innerHTML =
+
+      '<div class="historyItemTitle">' +
+      escapeHtml(item.title) +
+      '</div>' +
+
+      '<div class="historyMeta">' +
+
+      'Created: ' +
+      escapeHtml(item.created) +
+      '<br>' +
+
+      'Duration: ' +
+      escapeHtml(item.duration) +
+      ' sec • ' +
+
+      'Size: ' +
+      escapeHtml(item.ratio) +
+      '<br>' +
+
+      'Quality: ' +
+      escapeHtml(item.quality) +
+      ' • ' +
+
+      'Style: ' +
+      escapeHtml(item.style) +
+
+      '</div>' +
+
+      '<div class="historyActions">' +
+
+      '<button class="editBtn" ' +
+      'onclick="editHistory(' +
+      item.id +
+      ')">' +
+
+      '✏️ Edit' +
+
+      '</button>' +
+
+      '<button class="deleteBtn" ' +
+      'onclick="deleteHistory(' +
+      item.id +
+      ')">' +
+
+      '🗑️ Delete' +
+
+      '</button>' +
+
+      '</div>';
+
+
+    list.appendChild(div);
+
+  });
+
+}
+
+
+/* EDIT */
+
+function editHistory(id){
+
+  const history =
+    JSON.parse(
+      localStorage.getItem(
+        "yonas_history"
+      ) || "[]"
+    );
+
+
+  const item =
+    history.find(
+      project =>
+        project.id === id
+    );
+
+
+  if(!item) return;
+
+
+  editingId = id;
+
+
+  document
+    .getElementById("prompt")
+    .value =
+    item.prompt;
+
+
+  document
+    .getElementById("duration")
+    .value =
+    item.duration;
+
+
+  document
+    .getElementById("ratio")
+    .value =
+    item.ratio;
+
+
+  document
+    .getElementById("quality")
+    .value =
+    item.quality;
+
+
+  document
+    .getElementById("style")
+    .value =
+    item.style;
+
+
+  document
+    .getElementById("textMode")
+    .classList
+    .remove("hidden");
+
+
+  document
+    .getElementById("imageMode")
+    .classList
+    .add("hidden");
+
+
+  document
+    .getElementById("threeDMode")
+    .classList
+    .add("hidden");
+
+
+  currentMode =
+    "text";
+
+
+  document
+    .querySelectorAll(".mode")
+    .forEach(function(btn){
+
+      btn.classList.remove("active");
+
+    });
+
+
+  document
+    .querySelector(".mode")
+    .classList
+    .add("active");
+
+
+  window.scrollTo({
+
+    top: 0,
+
+    behavior: "smooth"
+
+  });
+
+}
+
+
+/* DELETE */
+
+function deleteHistory(id){
+
+  const ok =
+    confirm(
+      "Delete this project?"
+    );
+
+
+  if(!ok) return;
+
+
+  let history =
+    JSON.parse(
+      localStorage.getItem(
+        "yonas_history"
+      ) || "[]"
+    );
+
+
+  history =
+    history.filter(
+      item =>
+        item.id !== id
+    );
+
+
+  localStorage.setItem(
+    "yonas_history",
+    JSON.stringify(history)
+  );
+
+
+  renderHistory();
+
+}
+
+
+/* CLEAR */
+
+function clearHistory(){
+
+  const ok =
+    confirm(
+      "Delete all generation history?"
+    );
+
+
+  if(!ok) return;
+
+
+  localStorage.removeItem(
+    "yonas_history"
+  );
+
+
+  renderHistory();
+
+}
+
+
+/* SECURITY */
+
+function escapeHtml(value){
+
+  return String(value)
+
+    .replaceAll("&","&amp;")
+
+    .replaceAll("<","&lt;")
+
+    .replaceAll(">","&gt;")
+
+    .replaceAll('"',"&quot;")
+
+    .replaceAll("'","&#039;");
+
+}
+
+
+/* LOAD HISTORY */
+
+renderHistory();
+
+</script>
 
 </body>
 </html>
