@@ -6,431 +6,589 @@
 <title>YONAS AI</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
-body {
-  min-height: 100vh;
+body{
+  min-height:100vh;
   background:
-    radial-gradient(circle at top, #46126f 0%, #160821 32%, #030105 75%);
-  color: white;
-  font-family: Arial, sans-serif;
+    radial-gradient(circle at top,#46126f 0%,#160821 34%,#030105 78%);
+  color:#fff;
+  font-family:Arial,sans-serif;
 }
 
-button,
-textarea,
-select,
-input {
-  font: inherit;
+button,textarea,select,input{
+  font:inherit;
 }
 
-button {
-  cursor: pointer;
+button{
+  cursor:pointer;
 }
 
-.app {
-  width: 100%;
-  max-width: 560px;
-  margin: auto;
-  padding: 20px 16px 50px;
+.app{
+  width:100%;
+  max-width:580px;
+  margin:auto;
+  padding:20px 16px 50px;
 }
 
 /* HEADER */
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 
-.logo {
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 6px;
-  color: #c084fc;
+.logo{
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:6px;
+  color:#c084fc;
 }
 
-.tagline {
-  margin-top: 5px;
-  color: #777;
-  font-size: 9px;
-  letter-spacing: 3px;
+.tagline{
+  margin-top:5px;
+  color:#777;
+  font-size:9px;
+  letter-spacing:3px;
 }
 
-.menu {
-  border: 1px solid #6b21a8;
-  border-radius: 14px;
-  padding: 10px 14px;
-  background: #170b25;
-  color: white;
+.menu{
+  border:1px solid #6b21a8;
+  border-radius:14px;
+  padding:10px 14px;
+  background:#170b25;
+  color:#fff;
 }
 
 /* HERO */
 
-.hero {
-  text-align: center;
-  padding: 42px 0 28px;
+.hero{
+  text-align:center;
+  padding:42px 0 28px;
 }
 
-.heroIcon {
-  width: 72px;
-  height: 72px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 24px;
-  background: #180b26;
-  border: 1px solid #9333ea;
-  box-shadow: 0 0 45px rgba(168,85,247,.35);
-  font-size: 32px;
+.heroIcon{
+  width:72px;
+  height:72px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:24px;
+  background:#180b26;
+  border:1px solid #9333ea;
+  box-shadow:0 0 45px rgba(168,85,247,.35);
+  font-size:32px;
 }
 
-.hero h1 {
-  margin-top: 22px;
-  font-size: 40px;
-  line-height: 1;
+.hero h1{
+  margin-top:22px;
+  font-size:40px;
+  line-height:1;
 }
 
-.hero h1 span {
-  color: #c084fc;
+.hero h1 span{
+  color:#c084fc;
 }
 
-.hero p {
-  margin-top: 14px;
-  color: #777;
-  font-size: 13px;
+.hero p{
+  margin-top:14px;
+  color:#777;
+  font-size:13px;
 }
 
-/* MODE BUTTONS */
+/* MODES */
 
-.modes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+.modes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
 }
 
-.mode {
-  border: 1px solid #29202f;
-  border-radius: 17px;
-  background: #09060d;
-  color: #777;
-  padding: 14px 4px;
+.mode{
+  border:1px solid #29202f;
+  border-radius:17px;
+  background:#09060d;
+  color:#777;
+  padding:14px 4px;
 }
 
-.mode.active {
-  border-color: #9333ea;
-  background: #2b1242;
-  color: #e9d5ff;
-  box-shadow: 0 0 20px rgba(126,34,206,.25);
+.mode.active{
+  border-color:#9333ea;
+  background:#2b1242;
+  color:#e9d5ff;
+  box-shadow:0 0 20px rgba(126,34,206,.25);
 }
 
-.modeIcon {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 22px;
+.modeIcon{
+  display:block;
+  margin-bottom:7px;
+  font-size:22px;
 }
 
 /* CARD */
 
-.card {
-  margin-top: 12px;
-  padding: 16px;
-  border-radius: 25px;
-  background: rgba(11,7,16,.96);
-  border: 1px solid #32134d;
+.card{
+  margin-top:12px;
+  padding:16px;
+  border-radius:25px;
+  background:rgba(11,7,16,.97);
+  border:1px solid #32134d;
 }
 
-.sectionTitle {
-  margin-bottom: 9px;
-  color: #c084fc;
-  font-size: 12px;
-  font-weight: bold;
+.sectionTitle{
+  margin-bottom:9px;
+  color:#c084fc;
+  font-size:12px;
+  font-weight:bold;
 }
 
 /* PROMPT */
 
-textarea {
-  width: 100%;
-  min-height: 145px;
-  resize: vertical;
-  border: 1px solid #29202f;
-  border-radius: 17px;
-  outline: none;
-  background: #030205;
-  color: white;
-  padding: 15px;
-  font-size: 14px;
+textarea{
+  width:100%;
+  min-height:145px;
+  resize:vertical;
+  border:1px solid #29202f;
+  border-radius:17px;
+  outline:none;
+  background:#030205;
+  color:#fff;
+  padding:15px;
+  font-size:14px;
 }
 
-textarea:focus {
-  border-color: #9333ea;
+textarea:focus{
+  border-color:#9333ea;
 }
 
-textarea::placeholder {
-  color: #555;
+textarea::placeholder{
+  color:#555;
 }
 
-/* UPLOAD */
+/* MEDIA UPLOAD */
 
-.upload {
-  min-height: 175px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border: 1px dashed #7e22ce;
-  border-radius: 18px;
-  background: #050308;
-  cursor: pointer;
-  text-align: center;
+.upload{
+  min-height:175px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border:1px dashed #7e22ce;
+  border-radius:18px;
+  background:#050308;
+  cursor:pointer;
+  text-align:center;
 }
 
-.uploadIcon {
-  font-size: 42px;
+.uploadIcon{
+  font-size:42px;
 }
 
-.upload p {
-  margin-top: 10px;
-  color: #ccc;
-  font-size: 14px;
+.upload p{
+  margin-top:10px;
+  color:#ccc;
+  font-size:14px;
 }
 
-.upload small {
-  display: block;
-  margin-top: 6px;
-  color: #555;
+.upload small{
+  display:block;
+  margin-top:6px;
+  color:#555;
 }
 
-#preview {
-  display: none;
-  width: 100%;
-  max-height: 280px;
-  object-fit: contain;
-  border-radius: 15px;
+#imagePreview,
+#videoPreview{
+  display:none;
+  width:100%;
+  max-height:300px;
+  object-fit:contain;
+  border-radius:15px;
 }
 
-input[type="file"] {
-  display: none;
+input[type=file]{
+  display:none;
+}
+
+/* MEDIA TYPE */
+
+.mediaType{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:10px;
+}
+
+.mediaBtn{
+  padding:11px;
+  border-radius:12px;
+  border:1px solid #29202f;
+  background:#07040a;
+  color:#888;
+}
+
+.mediaBtn.active{
+  border-color:#9333ea;
+  background:#241034;
+  color:#e9d5ff;
 }
 
 /* OPTIONS */
 
-.options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-  margin-top: 15px;
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:15px;
 }
 
-.option label {
-  display: block;
-  margin-bottom: 6px;
-  color: #777;
-  font-size: 10px;
+.option label{
+  display:block;
+  margin-bottom:6px;
+  color:#777;
+  font-size:10px;
 }
 
-select {
-  width: 100%;
-  border: 1px solid #29202f;
-  border-radius: 13px;
-  background: #050308;
-  color: #ccc;
-  padding: 12px;
-  outline: none;
+select{
+  width:100%;
+  border:1px solid #29202f;
+  border-radius:13px;
+  background:#050308;
+  color:#ccc;
+  padding:12px;
+  outline:none;
+}
+
+/* 3D OPTIONS */
+
+.threeDOptions{
+  display:none;
+  margin-top:15px;
+  padding:13px;
+  border:1px solid #3d1760;
+  border-radius:17px;
+  background:#0a0610;
+}
+
+.threeDTitle{
+  color:#c084fc;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.threeDGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
 }
 
 /* GENERATE */
 
-.generate {
-  width: 100%;
-  margin-top: 16px;
-  border: 0;
-  border-radius: 17px;
-  padding: 16px;
-  background: linear-gradient(90deg,#7e22ce,#a855f7);
-  color: white;
-  font-weight: 800;
-  box-shadow: 0 0 30px rgba(126,34,206,.35);
+.generate{
+  width:100%;
+  margin-top:16px;
+  border:0;
+  border-radius:17px;
+  padding:16px;
+  background:linear-gradient(90deg,#7e22ce,#a855f7);
+  color:#fff;
+  font-weight:800;
+  box-shadow:0 0 30px rgba(126,34,206,.35);
 }
 
-.generate:active {
-  transform: scale(.98);
+.generate:active{
+  transform:scale(.98);
 }
 
 /* STATUS */
 
-.status {
-  display: none;
-  margin-top: 15px;
-  padding: 15px;
-  border: 1px solid #3b1760;
-  border-radius: 15px;
-  background: #0d0615;
-  text-align: center;
-  color: #c084fc;
-  font-size: 12px;
+.status{
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  border:1px solid #3b1760;
+  border-radius:15px;
+  background:#0d0615;
+  text-align:center;
+  color:#c084fc;
+  font-size:12px;
 }
 
-.progress {
-  height: 7px;
-  margin-top: 10px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: #21152a;
+.progress{
+  height:7px;
+  margin-top:10px;
+  overflow:hidden;
+  border-radius:20px;
+  background:#21152a;
 }
 
-.progressBar {
-  width: 0%;
-  height: 100%;
-  border-radius: 20px;
-  background: #a855f7;
-  transition: width .25s;
+.progressBar{
+  width:0%;
+  height:100%;
+  border-radius:20px;
+  background:#a855f7;
+  transition:width .25s;
 }
 
 /* RESULT */
 
-.result {
-  display: none;
-  margin-top: 15px;
-  padding: 15px;
-  border: 1px solid #43206a;
-  border-radius: 18px;
-  background: #0b0610;
+.result{
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  border:1px solid #43206a;
+  border-radius:18px;
+  background:#0b0610;
 }
 
-.resultTitle {
-  color: #d8b4fe;
-  font-size: 14px;
-  font-weight: bold;
+.resultTitle{
+  color:#d8b4fe;
+  font-size:14px;
+  font-weight:bold;
 }
 
-.resultInfo {
-  margin-top: 7px;
-  color: #777;
-  font-size: 11px;
-  line-height: 1.6;
+.resultInfo{
+  margin-top:7px;
+  color:#777;
+  font-size:11px;
+  line-height:1.7;
 }
 
-.download {
-  width: 100%;
-  margin-top: 12px;
-  padding: 13px;
-  border: 1px solid #9333ea;
-  border-radius: 13px;
-  background: #2b1242;
-  color: #e9d5ff;
-  font-weight: bold;
+.resultVideo{
+  display:none;
+  width:100%;
+  margin-top:12px;
+  max-height:350px;
+  border-radius:14px;
+  background:#000;
+}
+
+.resultButtons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:12px;
+}
+
+.download,
+.reuseResult{
+  padding:13px;
+  border-radius:13px;
+  font-weight:bold;
+}
+
+.download{
+  border:1px solid #9333ea;
+  background:#2b1242;
+  color:#e9d5ff;
+}
+
+.reuseResult{
+  border:1px solid #43206a;
+  background:#0e0814;
+  color:#c084fc;
 }
 
 /* HISTORY */
 
-.history {
-  margin-top: 25px;
+.history{
+  margin-top:25px;
 }
 
-.historyHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
+.historyHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
 }
 
-.historyTitle {
-  color: #c084fc;
-  font-size: 17px;
-  font-weight: bold;
+.historyTitle{
+  color:#c084fc;
+  font-size:17px;
+  font-weight:bold;
 }
 
-.clearHistory {
-  border: 1px solid #44204f;
-  border-radius: 10px;
-  background: #120914;
-  color: #a78bfa;
-  padding: 7px 10px;
-  font-size: 10px;
+.clearHistory{
+  border:1px solid #44204f;
+  border-radius:10px;
+  background:#120914;
+  color:#a78bfa;
+  padding:7px 10px;
+  font-size:10px;
 }
 
-.historyEmpty {
-  padding: 20px;
-  border: 1px dashed #29202f;
-  border-radius: 16px;
-  text-align: center;
-  color: #555;
-  font-size: 12px;
+.historyEmpty{
+  padding:20px;
+  border:1px dashed #29202f;
+  border-radius:16px;
+  text-align:center;
+  color:#555;
+  font-size:12px;
 }
 
-.historyItem {
-  margin-top: 9px;
-  padding: 13px;
-  border: 1px solid #29202f;
-  border-radius: 16px;
-  background: #08050b;
+.historyItem{
+  margin-top:9px;
+  padding:13px;
+  border:1px solid #29202f;
+  border-radius:16px;
+  background:#08050b;
 }
 
-.historyItemTitle {
-  color: #ddd;
-  font-size: 13px;
-  font-weight: bold;
+.historyItemTitle{
+  color:#ddd;
+  font-size:13px;
+  font-weight:bold;
 }
 
-.historyMeta {
-  margin-top: 6px;
-  color: #666;
-  font-size: 10px;
-  line-height: 1.6;
+.historyMeta{
+  margin-top:6px;
+  color:#666;
+  font-size:10px;
+  line-height:1.7;
 }
 
-.historyActions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-  margin-top: 10px;
+.historyActions{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin-top:10px;
 }
 
-.historyActions button {
-  padding: 9px;
-  border-radius: 10px;
-  font-size: 10px;
+.historyActions button{
+  padding:9px 4px;
+  border-radius:10px;
+  font-size:10px;
 }
 
-.editBtn {
-  border: 1px solid #6b21a8;
-  background: #1b0c2c;
-  color: #d8b4fe;
+.viewBtn{
+  border:1px solid #43206a;
+  background:#10091a;
+  color:#c084fc;
 }
 
-.deleteBtn {
-  border: 1px solid #4b2020;
-  background: #180707;
-  color: #fca5a5;
+.editBtn{
+  border:1px solid #6b21a8;
+  background:#1b0c2c;
+  color:#d8b4fe;
+}
+
+.deleteBtn{
+  border:1px solid #4b2020;
+  background:#180707;
+  color:#fca5a5;
+}
+
+/* MODAL */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  padding:20px;
+  background:rgba(0,0,0,.82);
+  align-items:center;
+  justify-content:center;
+}
+
+.modalBox{
+  width:100%;
+  max-width:520px;
+  max-height:90vh;
+  overflow:auto;
+  padding:18px;
+  border:1px solid #4b1d6d;
+  border-radius:22px;
+  background:#0b0610;
+}
+
+.modalHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.modalTitle{
+  color:#d8b4fe;
+  font-weight:bold;
+}
+
+.closeModal{
+  border:0;
+  background:transparent;
+  color:#aaa;
+  font-size:22px;
+}
+
+.modalVideo{
+  display:none;
+  width:100%;
+  max-height:350px;
+  border-radius:14px;
+  background:#000;
+}
+
+.modalInfo{
+  margin-top:12px;
+  color:#888;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.modalActions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:14px;
+}
+
+.modalActions button{
+  padding:12px;
+  border-radius:12px;
+}
+
+.reuseBtn{
+  border:1px solid #9333ea;
+  background:#2b1242;
+  color:#e9d5ff;
+}
+
+.modalDelete{
+  border:1px solid #4b2020;
+  background:#180707;
+  color:#fca5a5;
 }
 
 /* FOOTER */
 
-.watermark {
-  margin-top: 32px;
-  color: #333;
-  text-align: center;
-  font-size: 9px;
-  letter-spacing: 3px;
+.watermark{
+  margin-top:32px;
+  color:#333;
+  text-align:center;
+  font-size:9px;
+  letter-spacing:3px;
 }
 
-.hidden {
-  display: none !important;
+.hidden{
+  display:none!important;
 }
 
-@media (max-width: 360px) {
+@media(max-width:380px){
 
-  .hero h1 {
-    font-size: 34px;
+  .options,
+  .threeDGrid{
+    grid-template-columns:1fr;
   }
 
-  .options {
-    grid-template-columns: 1fr;
+  .historyActions{
+    grid-template-columns:1fr;
   }
 
 }
@@ -463,16 +621,19 @@ select {
   </h1>
 
   <p>
-    Create your videos with YONAS AI.
+    Create, edit and reuse your AI video projects.
   </p>
 
 </section>
 
 
+<!-- MODES -->
+
 <div class="modes">
 
-  <button class="mode active"
-          onclick="setMode('text',this)">
+  <button
+    class="mode active"
+    onclick="setMode('text',this)">
 
     <span class="modeIcon">✍️</span>
     Text → Video
@@ -480,8 +641,9 @@ select {
   </button>
 
 
-  <button class="mode"
-          onclick="setMode('image',this)">
+  <button
+    class="mode"
+    onclick="setMode('image',this)">
 
     <span class="modeIcon">🖼️</span>
     Image → Video
@@ -489,8 +651,9 @@ select {
   </button>
 
 
-  <button class="mode"
-          onclick="setMode('3d',this)">
+  <button
+    class="mode"
+    onclick="setMode('3d',this)">
 
     <span class="modeIcon">🎬</span>
     3D Video
@@ -513,7 +676,7 @@ select {
 
   <textarea
     id="prompt"
-    placeholder="Describe your video...&#10;&#10;Example: A cinematic sunset over a beautiful village, realistic lighting, slow camera movement..."
+    placeholder="Describe exactly what you want to create..."
   ></textarea>
 
 </div>
@@ -524,10 +687,35 @@ select {
 <div id="imageMode" class="hidden">
 
   <div class="sectionTitle">
-    UPLOAD IMAGE
+    IMAGE / VIDEO INPUT
   </div>
 
-  <label class="upload" for="imageInput">
+  <div class="mediaType">
+
+    <button
+      id="photoModeBtn"
+      class="mediaBtn active"
+      onclick="setMediaType('photo')">
+
+      🖼️ Photo
+
+    </button>
+
+    <button
+      id="videoModeBtn"
+      class="mediaBtn"
+      onclick="setMediaType('video')">
+
+      🎥 Normal Video
+
+    </button>
+
+  </div>
+
+
+  <label
+    class="upload"
+    for="mediaInput">
 
     <div id="uploadText">
 
@@ -536,26 +724,35 @@ select {
       </div>
 
       <p>
-        Tap to upload your image
+        Tap to choose from Gallery
       </p>
 
       <small>
-        JPG • PNG • WEBP
+        Photos + Normal Videos
       </small>
 
     </div>
 
-    <img id="preview" alt="Uploaded image">
+
+    <img
+      id="imagePreview"
+      alt="Selected image">
+
+
+    <video
+      id="videoPreview"
+      controls
+      playsinline>
+    </video>
 
   </label>
 
 
   <input
-    id="imageInput"
+    id="mediaInput"
     type="file"
-    accept="image/png,image/jpeg,image/webp"
-    onchange="previewImage(event)"
-  >
+    accept="image/*"
+    onchange="handleMedia(event)">
 
 </div>
 
@@ -565,28 +762,129 @@ select {
 <div id="threeDMode" class="hidden">
 
   <div class="sectionTitle">
-    3D VIDEO
+    3D VIDEO INPUT
   </div>
 
-  <div class="upload">
 
-    <div>
+  <label
+    class="upload"
+    for="threeDInput">
+
+    <div id="threeDUploadText">
 
       <div class="uploadIcon">
         🎬
       </div>
 
       <p>
-        3D Animation Mode
+        Tap to choose a normal video
       </p>
 
       <small>
-        AI 3D video generation
+        Your video will be prepared for 3D processing
       </small>
 
     </div>
 
+
+    <video
+      id="threeDPreview"
+      controls
+      playsinline
+      style="display:none;width:100%;max-height:300px;border-radius:15px;">
+    </video>
+
+  </label>
+
+
+  <input
+    id="threeDInput"
+    type="file"
+    accept="video/*"
+    onchange="handle3DVideo(event)">
+
+
+  <div class="threeDOptions">
+
+    <div class="threeDTitle">
+      3D SETTINGS
+    </div>
+
+    <div class="threeDGrid">
+
+      <div class="option">
+
+        <label>
+          DEPTH
+        </label>
+
+        <select id="depth">
+
+          <option value="Natural">
+            Natural
+          </option>
+
+          <option value="Medium">
+            Medium
+          </option>
+
+          <option value="Deep">
+            Deep
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="option">
+
+        <label>
+          CAMERA
+        </label>
+
+        <select id="camera3d">
+
+          <option value="Static">
+            Static
+          </option>
+
+          <option value="Zoom">
+            Zoom
+          </option>
+
+          <option value="Orbit">
+            Orbit
+          </option>
+
+          <option value="Parallax">
+            Parallax
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
   </div>
+
+</div>
+
+
+<!-- PROMPT FOR ALL MODES -->
+
+<div style="margin-top:15px">
+
+  <div class="sectionTitle">
+    GENERATION INSTRUCTIONS
+  </div>
+
+  <textarea
+    id="instructions"
+    style="min-height:110px"
+    placeholder="Tell YONAS what should happen...&#10;&#10;Example: Slow camera movement, natural facial expression, cinematic lighting, realistic motion.">
+  </textarea>
 
 </div>
 
@@ -599,7 +897,7 @@ select {
 <div class="option">
 
 <label>
-VIDEO LENGTH
+DURATION
 </label>
 
 <select id="duration">
@@ -700,7 +998,7 @@ Anime
 </option>
 
 <option value="3D">
-3D Animation
+3D
 </option>
 
 <option value="Fantasy">
@@ -712,20 +1010,86 @@ Fantasy
 </div>
 
 
+<div class="option">
+
+<label>
+MOTION
+</label>
+
+<select id="motion">
+
+<option value="Slow">
+Slow
+</option>
+
+<option value="Natural">
+Natural
+</option>
+
+<option value="Dynamic">
+Dynamic
+</option>
+
+<option value="Fast">
+Fast
+</option>
+
+</select>
+
 </div>
 
 
-<button class="generate"
-        onclick="generateVideo()">
+<div class="option">
 
-✦ Generate with YONAS
+<label>
+CAMERA
+</label>
+
+<select id="camera">
+
+<option value="Static">
+Static
+</option>
+
+<option value="Pan">
+Pan
+</option>
+
+<option value="Zoom">
+Zoom
+</option>
+
+<option value="Orbit">
+Orbit
+</option>
+
+<option value="Tracking">
+Tracking
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<!-- GENERATE -->
+
+<button
+  class="generate"
+  onclick="generateVideo()">
+
+  ✦ Generate with YONAS
 
 </button>
 
 
 <!-- STATUS -->
 
-<div id="status" class="status">
+<div
+  id="status"
+  class="status">
 
   <div id="statusText">
     Preparing generation...
@@ -745,27 +1109,51 @@ Fantasy
 
 <!-- RESULT -->
 
-<div id="result" class="result">
+<div
+  id="result"
+  class="result">
 
   <div class="resultTitle">
-    ✨ Video Ready
+    ✨ Generation Result
   </div>
+
+
+  <video
+    id="resultVideo"
+    class="resultVideo"
+    controls
+    playsinline>
+  </video>
+
 
   <div
     id="resultInfo"
     class="resultInfo">
   </div>
 
-  <button
-    id="downloadBtn"
-    class="download">
 
-    ⬇️ Download Video
+  <div class="resultButtons">
 
-  </button>
+    <button
+      id="downloadBtn"
+      class="download">
+
+      ⬇️ Download
+
+    </button>
+
+
+    <button
+      class="reuseResult"
+      onclick="reuseCurrentResult()">
+
+      🔄 Reuse
+
+    </button>
+
+  </div>
 
 </div>
-
 
 </section>
 
@@ -779,6 +1167,7 @@ Fantasy
   <div class="historyTitle">
     Generation History
   </div>
+
 
   <button
     class="clearHistory"
@@ -794,7 +1183,7 @@ Fantasy
 <div id="historyList">
 
   <div class="historyEmpty">
-    Your generated projects will appear here.
+    No projects yet.
   </div>
 
 </div>
@@ -806,6 +1195,72 @@ Fantasy
 YONAS AI • CREATE WITHOUT LIMITS
 </div>
 
+</div>
+
+
+<!-- HISTORY MODAL -->
+
+<div
+  id="historyModal"
+  class="modal">
+
+  <div class="modalBox">
+
+    <div class="modalHeader">
+
+      <div
+        id="modalTitle"
+        class="modalTitle">
+        Project
+      </div>
+
+      <button
+        class="closeModal"
+        onclick="closeModal()">
+
+        ×
+
+      </button>
+
+    </div>
+
+
+    <video
+      id="modalVideo"
+      class="modalVideo"
+      controls
+      playsinline>
+    </video>
+
+
+    <div
+      id="modalInfo"
+      class="modalInfo">
+    </div>
+
+
+    <div class="modalActions">
+
+      <button
+        class="reuseBtn"
+        onclick="reuseFromModal()">
+
+        ✏️ Reuse / Edit
+
+      </button>
+
+
+      <button
+        class="modalDelete"
+        onclick="deleteFromModal()">
+
+        🗑️ Delete
+
+      </button>
+
+    </div>
+
+  </div>
 
 </div>
 
@@ -814,7 +1269,13 @@ YONAS AI • CREATE WITHOUT LIMITS
 
 let currentMode = "text";
 
+let currentMediaType = "photo";
+
 let editingId = null;
+
+let modalProjectId = null;
+
+let currentResultProject = null;
 
 
 /* MODE */
@@ -832,6 +1293,7 @@ function setMode(mode,button){
     });
 
   button.classList.add("active");
+
 
   document
     .getElementById("textMode")
@@ -875,20 +1337,136 @@ function setMode(mode,button){
 }
 
 
-/* IMAGE PREVIEW */
+/* MEDIA TYPE */
 
-function previewImage(event){
+function setMediaType(type){
+
+  currentMediaType = type;
+
+
+  document
+    .getElementById("photoModeBtn")
+    .classList.remove("active");
+
+  document
+    .getElementById("videoModeBtn")
+    .classList.remove("active");
+
+
+  if(type === "photo"){
+
+    document
+      .getElementById("photoModeBtn")
+      .classList.add("active");
+
+  }else{
+
+    document
+      .getElementById("videoModeBtn")
+      .classList.add("active");
+
+  }
+
+
+  const input =
+    document.getElementById("mediaInput");
+
+
+  if(type === "photo"){
+
+    input.accept = "image/*";
+
+  }else{
+
+    input.accept = "video/*";
+
+  }
+
+
+  clearMediaPreview();
+
+}
+
+
+/* MEDIA PREVIEW */
+
+function handleMedia(event){
 
   const file =
     event.target.files[0];
 
   if(!file) return;
 
+
+  const uploadText =
+    document.getElementById("uploadText");
+
+  const image =
+    document.getElementById("imagePreview");
+
+  const video =
+    document.getElementById("videoPreview");
+
+
+  image.style.display = "none";
+  video.style.display = "none";
+
+
+  const url =
+    URL.createObjectURL(file);
+
+
+  if(file.type.startsWith("image/")){
+
+    image.src = url;
+    image.style.display = "block";
+
+  }else if(file.type.startsWith("video/")){
+
+    video.src = url;
+    video.style.display = "block";
+
+  }
+
+
+  uploadText.style.display = "none";
+
+}
+
+
+function clearMediaPreview(){
+
+  document
+    .getElementById("imagePreview")
+    .style.display = "none";
+
+  document
+    .getElementById("videoPreview")
+    .style.display = "none";
+
+  document
+    .getElementById("uploadText")
+    .style.display = "block";
+
+}
+
+
+/* 3D VIDEO */
+
+function handle3DVideo(event){
+
+  const file =
+    event.target.files[0];
+
+  if(!file) return;
+
+
   const preview =
-    document.getElementById("preview");
+    document.getElementById("threeDPreview");
 
   const text =
-    document.getElementById("uploadText");
+    document.getElementById("threeDUploadText");
+
 
   preview.src =
     URL.createObjectURL(file);
@@ -898,6 +1476,12 @@ function previewImage(event){
 
   text.style.display =
     "none";
+
+
+  document
+    .querySelector(".threeDOptions")
+    .style.display =
+    "block";
 
 }
 
@@ -913,10 +1497,17 @@ function generateVideo(){
       .trim();
 
 
-  if(currentMode === "text" && !prompt){
+  const instructions =
+    document
+      .getElementById("instructions")
+      .value
+      .trim();
+
+
+  if(currentMode === "text" && !prompt && !instructions){
 
     alert(
-      "Please enter a prompt first."
+      "Please enter your video prompt."
     );
 
     return;
@@ -928,13 +1519,13 @@ function generateVideo(){
 
     const file =
       document
-        .getElementById("imageInput")
+        .getElementById("mediaInput")
         .files[0];
 
     if(!file){
 
       alert(
-        "Please upload an image first."
+        "Please choose a photo or normal video first."
       );
 
       return;
@@ -944,52 +1535,97 @@ function generateVideo(){
   }
 
 
-  const duration =
-    document
-      .getElementById("duration")
-      .value;
+  if(currentMode === "3d"){
 
-  const ratio =
-    document
-      .getElementById("ratio")
-      .value;
+    const file =
+      document
+        .getElementById("threeDInput")
+        .files[0];
 
-  const quality =
-    document
-      .getElementById("quality")
-      .value;
+    if(!file){
 
-  const style =
-    document
-      .getElementById("style")
-      .value;
+      alert(
+        "Please choose a normal video for 3D processing."
+      );
+
+      return;
+
+    }
+
+  }
+
+
+  const project = {
+
+    id: Date.now(),
+
+    title:
+      prompt ||
+      instructions ||
+      "YONAS AI Project",
+
+    prompt: prompt,
+
+    instructions: instructions,
+
+    mode: currentMode,
+
+    mediaType: currentMediaType,
+
+    duration:
+      document.getElementById("duration").value,
+
+    ratio:
+      document.getElementById("ratio").value,
+
+    quality:
+      document.getElementById("quality").value,
+
+    style:
+      document.getElementById("style").value,
+
+    motion:
+      document.getElementById("motion").value,
+
+    camera:
+      document.getElementById("camera").value,
+
+    depth:
+      document.getElementById("depth")
+        ? document.getElementById("depth").value
+        : "",
+
+    camera3d:
+      document.getElementById("camera3d")
+        ? document.getElementById("camera3d").value
+        : "",
+
+    videoUrl: "",
+
+    created:
+      new Date().toLocaleString()
+
+  };
 
 
   const status =
-    document
-      .getElementById("status");
+    document.getElementById("status");
 
   const statusText =
-    document
-      .getElementById("statusText");
+    document.getElementById("statusText");
 
   const progressBar =
-    document
-      .getElementById("progressBar");
+    document.getElementById("progressBar");
 
   const result =
-    document
-      .getElementById("result");
+    document.getElementById("result");
 
 
-  status.style.display =
-    "block";
+  status.style.display = "block";
 
-  result.style.display =
-    "none";
+  result.style.display = "none";
 
-  progressBar.style.width =
-    "0%";
+  progressBar.style.width = "0%";
 
 
   let progress = 0;
@@ -1005,7 +1641,7 @@ function generateVideo(){
 
 
       statusText.textContent =
-        "Generating YONAS video... "
+        "Preparing YONAS generation... "
         + progress
         + "%";
 
@@ -1014,16 +1650,27 @@ function generateVideo(){
 
         clearInterval(timer);
 
-        statusText.textContent =
-          "Generation complete.";
 
-        showResult(
-          prompt,
-          duration,
-          ratio,
-          quality,
-          style
-        );
+        statusText.textContent =
+          "Generation request prepared.";
+
+
+        /*
+          REAL AI GENERATION API
+          WILL BE CONNECTED HERE.
+
+          After API returns a real video URL:
+
+          project.videoUrl = "REAL_VIDEO_URL";
+
+          Then the Download button
+          can download the actual video.
+        */
+
+
+        saveProject(project);
+
+        showResult(project);
 
       }
 
@@ -1032,103 +1679,99 @@ function generateVideo(){
 }
 
 
-/* RESULT */
+/* SHOW RESULT */
 
-function showResult(
-  prompt,
-  duration,
-  ratio,
-  quality,
-  style
-){
+function showResult(project){
+
+  currentResultProject =
+    project;
+
 
   const result =
-    document
-      .getElementById("result");
+    document.getElementById("result");
 
-  const resultInfo =
-    document
-      .getElementById("resultInfo");
+  const info =
+    document.getElementById("resultInfo");
+
+  const video =
+    document.getElementById("resultVideo");
+
+  const download =
+    document.getElementById("downloadBtn");
 
 
   result.style.display =
     "block";
 
 
-  resultInfo.innerHTML =
-    "Duration: "
-    + duration
-    + " sec<br>"
-    + "Size: "
-    + ratio
-    + "<br>"
-    + "Quality: "
-    + quality
-    + "<br>"
-    + "Style: "
-    + style;
+  info.innerHTML =
+
+    "Mode: " +
+    escapeHtml(project.mode) +
+
+    "<br>Duration: " +
+    escapeHtml(project.duration) +
+    " sec" +
+
+    "<br>Size: " +
+    escapeHtml(project.ratio) +
+
+    "<br>Quality: " +
+    escapeHtml(project.quality) +
+
+    "<br>Style: " +
+    escapeHtml(project.style) +
+
+    "<br>Motion: " +
+    escapeHtml(project.motion) +
+
+    "<br>Camera: " +
+    escapeHtml(project.camera);
 
 
-  const project = {
+  if(project.videoUrl){
 
-    id: Date.now(),
+    video.src =
+      project.videoUrl;
 
-    title:
-      prompt
-      ? prompt.substring(0,60)
-      : "YONAS AI Video",
-
-    prompt:
-      prompt || "",
-
-    duration:
-      duration,
-
-    ratio:
-      ratio,
-
-    quality:
-      quality,
-
-    style:
-      style,
-
-    created:
-      new Date()
-      .toLocaleString()
-
-  };
+    video.style.display =
+      "block";
 
 
-  saveHistory(project);
+    download.onclick =
+      function(){
+
+        downloadVideo(
+          project.videoUrl
+        );
+
+      };
+
+  }else{
+
+    video.style.display =
+      "none";
 
 
-  /*
-    Actual AI video API will be connected here.
+    download.onclick =
+      function(){
 
-    Until an actual video URL exists,
-    the Download button will not create
-    a fake video.
-  */
+        alert(
+          "Real video download will work after the AI generation API is connected."
+        );
 
-  document
-    .getElementById("downloadBtn")
-    .onclick = function(){
+      };
 
-      alert(
-        "Your AI video file will be downloadable here after the generation engine is connected."
-      );
-
-    };
+  }
 
 }
 
 
-/* SAVE HISTORY */
+/* SAVE PROJECT */
 
-function saveHistory(project){
+function saveProject(project){
 
-  const history =
+  let history =
     JSON.parse(
       localStorage.getItem(
         "yonas_history"
@@ -1147,10 +1790,26 @@ function saveHistory(project){
 
     if(index !== -1){
 
-      history[index] =
-        project;
+      /*
+        Keep the old history item.
+        Editing creates a new version.
+      */
+
+      project.parentId =
+        editingId;
+
+      history.unshift(
+        project
+      );
+
+    }else{
+
+      history.unshift(
+        project
+      );
 
     }
+
 
     editingId = null;
 
@@ -1174,13 +1833,12 @@ function saveHistory(project){
 }
 
 
-/* RENDER HISTORY */
+/* HISTORY */
 
 function renderHistory(){
 
   const list =
-    document
-      .getElementById("historyList");
+    document.getElementById("historyList");
 
 
   const history =
@@ -1195,7 +1853,7 @@ function renderHistory(){
 
     list.innerHTML =
       '<div class="historyEmpty">' +
-      'Your generated projects will appear here.' +
+      'No projects yet.' +
       '</div>';
 
     return;
@@ -1211,6 +1869,7 @@ function renderHistory(){
     const div =
       document.createElement("div");
 
+
     div.className =
       "historyItem";
 
@@ -1218,33 +1877,39 @@ function renderHistory(){
     div.innerHTML =
 
       '<div class="historyItemTitle">' +
-      escapeHtml(item.title) +
+      escapeHtml(item.title.substring(0,70)) +
       '</div>' +
 
       '<div class="historyMeta">' +
 
       'Created: ' +
       escapeHtml(item.created) +
-      '<br>' +
 
-      'Duration: ' +
+      '<br>Mode: ' +
+      escapeHtml(item.mode) +
+
+      '<br>Duration: ' +
       escapeHtml(item.duration) +
-      ' sec • ' +
-
-      'Size: ' +
+      ' sec • Size: ' +
       escapeHtml(item.ratio) +
-      '<br>' +
 
-      'Quality: ' +
-      escapeHtml(item.quality) +
-      ' • ' +
-
-      'Style: ' +
+      '<br>Style: ' +
       escapeHtml(item.style) +
+      ' • Motion: ' +
+      escapeHtml(item.motion) +
 
       '</div>' +
 
       '<div class="historyActions">' +
+
+      '<button class="viewBtn" ' +
+      'onclick="viewHistory(' +
+      item.id +
+      ')">' +
+
+      '👁️ View' +
+
+      '</button>' +
 
       '<button class="editBtn" ' +
       'onclick="editHistory(' +
@@ -1274,9 +1939,96 @@ function renderHistory(){
 }
 
 
-/* EDIT */
+/* VIEW HISTORY */
 
-function editHistory(id){
+function viewHistory(id){
+
+  const project =
+    getProject(id);
+
+  if(!project) return;
+
+
+  modalProjectId =
+    id;
+
+
+  document
+    .getElementById("modalTitle")
+    .textContent =
+    project.title;
+
+
+  const video =
+    document
+      .getElementById("modalVideo");
+
+
+  const info =
+    document
+      .getElementById("modalInfo");
+
+
+  if(project.videoUrl){
+
+    video.src =
+      project.videoUrl;
+
+    video.style.display =
+      "block";
+
+  }else{
+
+    video.removeAttribute("src");
+
+    video.style.display =
+      "none";
+
+  }
+
+
+  info.innerHTML =
+
+    "Prompt: " +
+    escapeHtml(project.prompt || "—") +
+
+    "<br>Instructions: " +
+    escapeHtml(project.instructions || "—") +
+
+    "<br>Mode: " +
+    escapeHtml(project.mode) +
+
+    "<br>Duration: " +
+    escapeHtml(project.duration) +
+    " sec" +
+
+    "<br>Size: " +
+    escapeHtml(project.ratio) +
+
+    "<br>Quality: " +
+    escapeHtml(project.quality) +
+
+    "<br>Style: " +
+    escapeHtml(project.style) +
+
+    "<br>Motion: " +
+    escapeHtml(project.motion) +
+
+    "<br>Camera: " +
+    escapeHtml(project.camera);
+
+
+  document
+    .getElementById("historyModal")
+    .style.display =
+    "flex";
+
+}
+
+
+/* GET PROJECT */
+
+function getProject(id){
 
   const history =
     JSON.parse(
@@ -1286,92 +2038,183 @@ function editHistory(id){
     );
 
 
-  const item =
-    history.find(
-      project =>
-        project.id === id
-    );
+  return history.find(
+    item =>
+      item.id === id
+  );
+
+}
 
 
-  if(!item) return;
+/* EDIT / REUSE */
+
+function editHistory(id){
+
+  const project =
+    getProject(id);
+
+  if(!project) return;
 
 
-  editingId = id;
+  editingId =
+    id;
 
+
+  loadProjectIntoEditor(
+    project
+  );
+
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+
+/* LOAD PROJECT */
+
+function loadProjectIntoEditor(project){
 
   document
     .getElementById("prompt")
     .value =
-    item.prompt;
+    project.prompt || "";
+
+
+  document
+    .getElementById("instructions")
+    .value =
+    project.instructions || "";
 
 
   document
     .getElementById("duration")
     .value =
-    item.duration;
+    project.duration;
 
 
   document
     .getElementById("ratio")
     .value =
-    item.ratio;
+    project.ratio;
 
 
   document
     .getElementById("quality")
     .value =
-    item.quality;
+    project.quality;
 
 
   document
     .getElementById("style")
     .value =
-    item.style;
+    project.style;
 
 
   document
-    .getElementById("textMode")
-    .classList
-    .remove("hidden");
+    .getElementById("motion")
+    .value =
+    project.motion;
 
 
   document
-    .getElementById("imageMode")
-    .classList
-    .add("hidden");
+    .getElementById("camera")
+    .value =
+    project.camera;
 
 
-  document
-    .getElementById("threeDMode")
-    .classList
-    .add("hidden");
+  if(project.mode === "image"){
+
+    const button =
+      document
+        .querySelectorAll(".mode")[1];
+
+    setMode(
+      "image",
+      button
+    );
+
+  }else if(project.mode === "3d"){
+
+    const button =
+      document
+        .querySelectorAll(".mode")[2];
+
+    setMode(
+      "3d",
+      button
+    );
+
+  }else{
+
+    const button =
+      document
+        .querySelectorAll(".mode")[0];
+
+    setMode(
+      "text",
+      button
+    );
+
+  }
+
+}
 
 
-  currentMode =
-    "text";
+/* REUSE FROM MODAL */
+
+function reuseFromModal(){
+
+  const project =
+    getProject(
+      modalProjectId
+    );
+
+  if(!project) return;
 
 
-  document
-    .querySelectorAll(".mode")
-    .forEach(function(btn){
-
-      btn.classList.remove("active");
-
-    });
+  editingId =
+    project.id;
 
 
-  document
-    .querySelector(".mode")
-    .classList
-    .add("active");
+  closeModal();
+
+
+  loadProjectIntoEditor(
+    project
+  );
 
 
   window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 
-    top: 0,
+}
 
-    behavior: "smooth"
 
+/* REUSE CURRENT RESULT */
+
+function reuseCurrentResult(){
+
+  if(!currentResultProject)
+    return;
+
+
+  editingId =
+    currentResultProject.id;
+
+
+  loadProjectIntoEditor(
+    currentResultProject
+  );
+
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
   });
 
 }
@@ -1383,7 +2226,7 @@ function deleteHistory(id){
 
   const ok =
     confirm(
-      "Delete this project?"
+      "Delete this project from History?"
     );
 
 
@@ -1411,18 +2254,40 @@ function deleteHistory(id){
   );
 
 
+  if(modalProjectId === id){
+
+    closeModal();
+
+  }
+
+
   renderHistory();
 
 }
 
 
-/* CLEAR */
+/* DELETE FROM MODAL */
+
+function deleteFromModal(){
+
+  if(modalProjectId){
+
+    deleteHistory(
+      modalProjectId
+    );
+
+  }
+
+}
+
+
+/* CLEAR HISTORY */
 
 function clearHistory(){
 
   const ok =
     confirm(
-      "Delete all generation history?"
+      "Delete ALL generation history?"
     );
 
 
@@ -1439,7 +2304,63 @@ function clearHistory(){
 }
 
 
-/* SECURITY */
+/* MODAL */
+
+function closeModal(){
+
+  document
+    .getElementById("historyModal")
+    .style.display =
+    "none";
+
+
+  const video =
+    document
+      .getElementById("modalVideo");
+
+
+  video.pause();
+
+}
+
+
+/* DOWNLOAD */
+
+function downloadVideo(url){
+
+  if(!url){
+
+    alert(
+      "No real video file is available yet."
+    );
+
+    return;
+
+  }
+
+
+  const link =
+    document.createElement("a");
+
+
+  link.href =
+    url;
+
+  link.download =
+    "yonas-ai-video.mp4";
+
+  document
+    .body
+    .appendChild(link);
+
+  link.click();
+
+  link.remove();
+
+}
+
+
+/* ESCAPE HTML */
 
 function escapeHtml(value){
 
@@ -1458,11 +2379,11 @@ function escapeHtml(value){
 }
 
 
-/* LOAD HISTORY */
+/* LOAD */
 
 renderHistory();
 
 </script>
 
 </body>
-</html>
+  </html>
