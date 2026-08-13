@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YONAS AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #32105f 0%, #10051d 35%, #030105 75%);
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+      padding: 24px 18px 40px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #c084fc;
+    }
+
+    .subtitle {
+      margin-top: 5px;
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: #777;
+    }
+
+    .menu {
+      border: 1px solid #5b21b6;
+      background: #1b0b2c;
+      color: white;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 18px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 55px 0 35px;
+    }
+
+    .hero-icon {
+      width: 75px;
+      height: 75px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 25px;
+      background: #170b25;
+      border: 1px solid #7e22ce;
+      box-shadow: 0 0 45px #6b21a8;
+      font-size: 34px;
+      color: #d8b4fe;
+    }
+
+    h1 {
+      margin-top: 24px;
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    h1 span {
+      color: #c084fc;
+    }
+
+    .hero p {
+      margin-top: 15px;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode {
+      padding: 15px 5px;
+      border-radius: 17px;
+      border: 1px solid #29202f;
+      background: #09060d;
+      color: #777;
+      font-size: 11px;
+    }
+
+    .mode.active {
+      border-color: #9333ea;
+      background: #2b1242;
+      color: #d8b4fe;
+      box-shadow: 0 0 20px #3b0764;
+    }
+
+    .mode-icon {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 7px;
+    }
+
+    .card {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 25px;
+      background: #0b0710;
+      border: 1px solid #32134d;
+    }
+
+    textarea {
+      width: 100%;
+      height: 145px;
+      resize: none;
+      border-radius: 17px;
+      border: 1px solid #29202f;
+      background: #030205;
+      color: white;
+      padding: 16px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    textarea:focus {
+      border-color: #9333ea;
+    }
+
+    textarea::placeholder {
+      color: #555;
+    }
+
+    .upload {
+      min-height: 170px;
+      border: 1px dashed #7e22ce;
+      border-radius: 18px;
+      background: #050308;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      font-size: 42px;
+    }
+
+    .upload p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .upload small {
+      display: block;
+      margin-top: 6px;
+      color: #555;
+    }
+
+    #preview {
+      max-width: 100%;
+      max-height: 250px;
+      border-radius: 15px;
+      display: none;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .setting {
+      padding: 13px;
+      border-radius: 13px;
+      background: #050308;
+      border: 1px solid #29202f;
+      color: #888;
+      font-size: 11px;
+    }
+
+    .generate {
+      width: 100%;
+      margin-top: 14px;
+      padding: 16px;
+      border: 0;
+      border-radius: 17px;
+      background: linear-gradient(90deg, #7e22ce, #a855f7);
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      box-shadow: 0 0 30px #581c87;
+      cursor: pointer;
+    }
+
+    .generate:active {
+      transform: scale(.97);
+    }
+
+    .watermark {
+      text-align: center;
+      margin-top: 35px;
+      color: #333;
+      font-size: 9px;
+      letter-spacing: 4px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <header class="header">
+      <div>
+        <div class="logo">YONAS</div>
+        <div class="subtitle">AI VIDEO CREATOR</div>
+      </div>
+
+      <button class="menu">☰</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-icon">✦</div>
+
+      <h1>
+        Create<br>
+        <span>Anything.</span>
+      </h1>
+
+      <p>Create AI videos from text and images.</p>
+    </section>
+
+    <div class="modes">
+
+      <button class="mode active" onclick="setMode('text', this)">
+        <span class="mode-icon">✍️</span>
+        Text → Video
+      </button>
+
+      <button class="mode" onclick="setMode('image', this)">
+        <span class="mode-icon">🖼️</span>
+        Image → Video
+      </button>
+
+      <button class="mode" onclick="setMode('3d', this)">
+        <span class="mode-icon">🎬</span>
+        3D Video
+      </button>
+
+    </div>
+
+    <section class="card">
+
+      <div id="textMode">
+        <textarea placeholder="Describe your video... தமிழ்-ல கூட சொல்லலாம் ✨"></textarea>
+      </div>
+
+      <div id="imageMode" class="hidden">
+
+        <label class="upload" for="imageInput">
+
+          <div id="uploadText">
+            <div class="upload-icon">🖼️</div>
+            <p>Tap to upload image</p>
+            <small>JPG • PNG • WEBP</small>
+          </div>
+
+          <img id="preview" alt="Preview">
+
+        </label>
+
+        <input
+          id="imageInput"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          onchange="previewImage(event)"
+        >
+
+      </div>
+
+      <div id="threeDMode" class="hidden">
+
+        <label class="upload">
+          <div>
+            <div class="upload-icon">🎬</div>
+            <p>3D Animation</p>
+            <small>10 second video conversion</small>
+          </div>
+        </label>
+
+      </div>
+
+      <div class="settings">
+        <div class="setting">⏱️ 20 Seconds</div>
+        <div class="setting">💎 Up to 4K</div>
+      </div>
+
+      <button class="generate" onclick="generateVideo()">
+        ✦ Generate with YONAS
+      </button>
+
+    </section>
+
+    <div class="watermark">
+      YONAS AI • CREATE WITHOUT LIMITS
+    </div>
+
+  </div>
+
+  <script>
+
+    function setMode(mode, button) {
+
+      document.querySelectorAll(".mode").forEach(function(btn) {
+        btn.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      document.getElementById("textMode").classList.add("hidden");
+      document.getElementById("imageMode").classList.add("hidden");
+      document.getElementById("threeDMode").classList.add("hidden");
+
+      if (mode === "text") {
+        document.getElementById("textMode").classList.remove("hidden");
+      }
+
+      if (mode === "image") {
+        document.getElementById("imageMode").classList.remove("hidden");
+      }
+
+      if (mode === "3d") {
+        document.getElementById("threeDMode").classList.remove("hidden");
+      }
+    }
+
+    function previewImage(event) {
+
+      const file = event.target.files[0];
+
+      if (!file) return;
+
+      const image = document.getElementById("preview");
+      const text = document.getElementById("uploadText");
+
+      image.src = URL.createObjectURL(file);
+      image.style.display = "block";
+      text.style.display = "none";
+    }
+
+    function generateVideo() {
+
+      alert(
+        "YONAS AI generation engine will be connected next."
+      );
+
+    }
+
+  </script>
+
+</body>
+</html>
